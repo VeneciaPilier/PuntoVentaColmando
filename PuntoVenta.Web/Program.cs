@@ -1,5 +1,4 @@
-using Microsoft.EntityFrameworkCore;
-using PuntoVenta.Infrastructure.Data;
+using PuntoVenta.Infrastructure;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,12 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 
-// Configurar la conexión con MySQL.
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySQL(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("No se encontró la cadena de conexión.")
-    ));
+builder.Services.AddInfrastructure(builder.Configuration);
 var app = builder.Build();
 
 // Maneja los errores inesperados mediante una página de error.
