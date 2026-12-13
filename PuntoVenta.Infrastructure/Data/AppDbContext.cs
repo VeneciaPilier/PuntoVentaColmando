@@ -64,7 +64,7 @@ namespace PuntoVenta.Infrastructure.Data
                 .HasForeignKey<Factura>(f => f.VentaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //«Cuando crees la columna Precio en SQL Server, utiliza el tipo decimal con precisión 18,2».
+            //«Cuando crees la columna Precio en MySQL, utiliza el tipo decimal con precisión 18,2».
             // Entity<Producto>()  Vamos a configurar Producto.
             //Property(p => p.Precio)	Seleccionamos la propiedad Precio.
             //HasPrecision(18, 2)	Establecemos su precisión decimal.
@@ -109,7 +109,7 @@ namespace PuntoVenta.Infrastructure.Data
             new Categoria
             {
                 Id = 3,
-                Nombre = "Pananderia",
+                Nombre = "Panaderia",
                 Descripcion = "Pan, bizcochitos y galletas"
 
             }
@@ -122,7 +122,7 @@ namespace PuntoVenta.Infrastructure.Data
                     Id = 1,
                     Nombre = "Agua",
                     stock = 50,
-                    Precio = 1550m,
+                    Precio = 15.50m,
                     CategoriaId = 1
                 },
                 new Producto
