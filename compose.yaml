@@ -1,17 +1,16 @@
 services:
-  mysql:
-    image: mysql:8.4
-    container_name: puntoventa-mysql
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: puntoventa-sqlserver
     environment:
-      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
-      MYSQL_DATABASE: PuntoVentaDB
-      MYSQL_USER: puntoventa
-      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+      MSSQL_PID: "Developer"
     ports:
-      - "127.0.0.1:3307:3306"
+      - "127.0.0.1:1433:1433"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - sqlserver_data_v2:/var/opt/mssql
     restart: unless-stopped
 
 volumes:
-  mysql_data:
+  sqlserver_data_v2:
