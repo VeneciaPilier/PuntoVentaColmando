@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PuntoVenta.Application/PuntoVenta.Application.csproj" />
+  <Project Path="PuntoVenta.Domain/PuntoVenta.Domain.csproj" />
+  <Project Path="PuntoVenta.Infrastructure/PuntoVenta.Infrastructure.csproj" />
+  <Project Path="PuntoVenta.Web/PuntoVenta.Web.csproj" />
+</Solution>
