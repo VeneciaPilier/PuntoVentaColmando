@@ -52,13 +52,13 @@ namespace PuntoVenta.Infrastructure.Migrations
                         {
                             Id = 2,
                             Descripcion = "Leche, queso y yogurt",
-                            Nombre = "Lacteos"
+                            Nombre = "Lácteos"
                         },
                         new
                         {
                             Id = 3,
                             Descripcion = "Pan, bizcochitos y galletas",
-                            Nombre = "Panaderia"
+                            Nombre = "Panadería"
                         });
                 });
 
@@ -74,19 +74,19 @@ namespace PuntoVenta.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CedulaRnc")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Correo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Telefono")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("cedulaRnc")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("correo")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -178,7 +178,7 @@ namespace PuntoVenta.Infrastructure.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("stock")
+                    b.Property<int>("Stock")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -194,7 +194,7 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 1,
                             Nombre = "Agua",
                             Precio = 15.50m,
-                            stock = 50
+                            Stock = 50
                         },
                         new
                         {
@@ -202,7 +202,7 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 2,
                             Nombre = "Leche",
                             Precio = 70.2m,
-                            stock = 30
+                            Stock = 30
                         },
                         new
                         {
@@ -210,7 +210,7 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 3,
                             Nombre = "Galletica",
                             Precio = 2.00m,
-                            stock = 20
+                            Stock = 20
                         });
                 });
 
@@ -222,6 +222,9 @@ namespace PuntoVenta.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
@@ -229,12 +232,9 @@ namespace PuntoVenta.Infrastructure.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("clienteId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("clienteId");
+                    b.HasIndex("ClienteId");
 
                     b.ToTable("Ventas");
                 });
@@ -271,20 +271,20 @@ namespace PuntoVenta.Infrastructure.Migrations
 
             modelBuilder.Entity("PuntoVenta.Domain.Entities.Producto", b =>
                 {
-                    b.HasOne("PuntoVenta.Domain.Entities.Categoria", "categoria")
+                    b.HasOne("PuntoVenta.Domain.Entities.Categoria", "Categoria")
                         .WithMany()
                         .HasForeignKey("CategoriaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("categoria");
+                    b.Navigation("Categoria");
                 });
 
             modelBuilder.Entity("PuntoVenta.Domain.Entities.Venta", b =>
                 {
                     b.HasOne("PuntoVenta.Domain.Entities.Cliente", "Cliente")
                         .WithMany()
-                        .HasForeignKey("clienteId")
+                        .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

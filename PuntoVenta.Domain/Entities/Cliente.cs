@@ -11,9 +11,9 @@ namespace PuntoVenta.Domain.Entities
         //y no obliga al usuario a llenar  esos campos
         public string Nombre { get; set; } = string.Empty;
         public string Apellido { get; set; } = string.Empty;
-        public string cedulaRnc { get; set; } = string.Empty;
+        public string CedulaRnc { get; set; } = string.Empty;
         public string Telefono { get; set; } = string.Empty;
-        public string correo { get; set; } = string.Empty;
+        public string Correo { get; set; } = string.Empty;
 
   
     }

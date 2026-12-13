@@ -30,7 +30,7 @@ namespace PuntoVenta.Infrastructure.Data
 
             // Una categoría puede tener muchos productos
             modelBuilder.Entity<Producto>()
-                .HasOne(p => p.categoria)
+                .HasOne(p => p.Categoria)
                 .WithMany()
                 .HasForeignKey(p => p.CategoriaId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -40,7 +40,7 @@ namespace PuntoVenta.Infrastructure.Data
             modelBuilder.Entity<Venta>()
                 .HasOne(v => v.Cliente)
                 .WithMany()
-                .HasForeignKey(v => v.clienteId)
+                .HasForeignKey(v => v.ClienteId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Una venta puede tener muchos detalles
@@ -64,7 +64,7 @@ namespace PuntoVenta.Infrastructure.Data
                 .HasForeignKey<Factura>(f => f.VentaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //«Cuando crees la columna Precio en MySQL, utiliza el tipo decimal con precisión 18,2».
+            //«Cuando crees la columna Precio en sql server, utiliza el tipo decimal con precisión 18,2».
             // Entity<Producto>()  Vamos a configurar Producto.
             //Property(p => p.Precio)	Seleccionamos la propiedad Precio.
             //HasPrecision(18, 2)	Establecemos su precisión decimal.
@@ -103,13 +103,13 @@ namespace PuntoVenta.Infrastructure.Data
             },
             new Categoria
             { Id = 2,
-            Nombre = "Lacteos",
+            Nombre = "Lácteos",
             Descripcion = "Leche, queso y yogurt"
             },
             new Categoria
             {
                 Id = 3,
-                Nombre = "Panaderia",
+                Nombre = "Panadería",
                 Descripcion = "Pan, bizcochitos y galletas"
 
             }
@@ -121,7 +121,7 @@ namespace PuntoVenta.Infrastructure.Data
                 {
                     Id = 1,
                     Nombre = "Agua",
-                    stock = 50,
+                    Stock = 50,
                     Precio = 15.50m,
                     CategoriaId = 1
                 },
@@ -129,7 +129,7 @@ namespace PuntoVenta.Infrastructure.Data
                 {
                     Id = 2,
                     Nombre = "Leche",
-                    stock = 30,
+                    Stock = 30,
                     Precio =70.2m,
                     CategoriaId = 2
                 },
@@ -137,7 +137,7 @@ namespace PuntoVenta.Infrastructure.Data
                 {
                     Id = 3,
                     Nombre = "Galletica",
-                    stock = 20,
+                    Stock = 20,
                     Precio = 2.00m,
                     CategoriaId = 3
                 }
