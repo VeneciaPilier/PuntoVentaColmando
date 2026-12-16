@@ -1,0 +1,76 @@
+@model IEnumerable<PuntoVenta.Domain.Entities.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Gestión de Clientes</h2>
+        <a asp-action="Create" class="btn btn-primary">+ Nuevo cliente</a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mensaje"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Cédula/RNC</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var cliente in Model)
+                {
+                    <tr>
+                        <td>@cliente.Nombre</td>
+                        <td>@cliente.Apellido</td>
+                        <td>@cliente.CedulaRnc</td>
+                        <td>@cliente.Telefono</td>
+                        <td>@cliente.Correo</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@cliente.Id"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@cliente.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('¿Deseas eliminar este cliente?');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No hay clientes registrados.
+        </div>
+    }
+</div>
