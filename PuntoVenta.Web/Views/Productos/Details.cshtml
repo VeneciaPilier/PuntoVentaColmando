@@ -1,0 +1,86 @@
+﻿@model PuntoVenta.Domain.Entities.Producto
+
+@{
+    ViewData["Title"] = "Detalles del producto";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Detalles del producto</h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del producto
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Código:</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Nombre:</dt>
+                <dd class="col-sm-8">@Model.Nombre</dd>
+
+                <dt class="col-sm-4">Precio:</dt>
+                <dd class="col-sm-8">
+                    RD$ @Model.Precio.ToString("N2")
+                </dd>
+
+                <dt class="col-sm-4">Stock disponible:</dt>
+                <dd class="col-sm-8">@Model.Stock unidades</dd>
+
+                <dt class="col-sm-4">Categoría:</dt>
+                <dd class="col-sm-8">
+                    @ViewBag.NombreCategoria
+                </dd>
+
+                <dt class="col-sm-4">Estado del inventario:</dt>
+
+                <dd class="col-sm-8">
+
+                    @if (Model.Stock == 0)
+                    {
+                        <span class="badge bg-danger">
+                            Agotado
+                        </span>
+                    }
+                    else if (Model.Stock <= 5)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Stock bajo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver al listado
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Editar producto
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

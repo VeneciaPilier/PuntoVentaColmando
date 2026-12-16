@@ -1,0 +1,60 @@
+﻿@model PuntoVenta.Domain.Entities.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del cliente";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Detalles del cliente</h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del cliente
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Código:</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Nombre:</dt>
+                <dd class="col-sm-8">@Model.Nombre</dd>
+
+                <dt class="col-sm-4">Apellido:</dt>
+                <dd class="col-sm-8">@Model.Apellido</dd>
+
+                <dt class="col-sm-4">Cédula/RNC:</dt>
+                <dd class="col-sm-8">@Model.CedulaRnc</dd>
+
+                <dt class="col-sm-4">Teléfono:</dt>
+                <dd class="col-sm-8">@Model.Telefono</dd>
+
+                <dt class="col-sm-4">Correo electrónico:</dt>
+                <dd class="col-sm-8">@Model.Correo</dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver al listado
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Editar cliente
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

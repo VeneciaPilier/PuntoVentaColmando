@@ -1,22 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
+using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Domain.Entities;
-using PuntoVenta.Domain.Interfaces.Repositories;
 
 namespace PuntoVenta.Web.Controllers
 {
     public class ClientesController : Controller
     {
-        private readonly IClienteRepository _clienteRepository;
+        private readonly IClienteService _clienteService;
 
-        public ClientesController(IClienteRepository clienteRepository)
+        public ClientesController(IClienteService clienteService)
         {
-            _clienteRepository = clienteRepository;
+            _clienteService = clienteService;
         }
 
         public async Task<IActionResult> Index()
         {
-            var clientes = await _clienteRepository.ObtenerTodosAsync();
+            var clientes = await _clienteService.ObtenerTodosAsync();
             return View(clientes);
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            var cliente = await _clienteService.ObtenerPorIdAsync(id);
+
+            if (cliente == null)
+                return NotFound();
+
+            return View(cliente);
         }
 
         public IActionResult Create()
@@ -31,7 +41,7 @@ namespace PuntoVenta.Web.Controllers
             if (!ModelState.IsValid)
                 return View(cliente);
 
-            await _clienteRepository.AgregarAsync(cliente);
+            await _clienteService.AgregarAsync(cliente);
 
             TempData["Mensaje"] = "Cliente registrado correctamente.";
 
@@ -40,7 +50,7 @@ namespace PuntoVenta.Web.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var cliente = await _clienteRepository.ObtenerPorIdAsync(id);
+            var cliente = await _clienteService.ObtenerPorIdAsync(id);
 
             if (cliente == null)
                 return NotFound();
@@ -58,7 +68,7 @@ namespace PuntoVenta.Web.Controllers
             if (!ModelState.IsValid)
                 return View(cliente);
 
-            await _clienteRepository.ActualizarAsync(cliente);
+            await _clienteService.ActualizarAsync(cliente);
 
             TempData["Mensaje"] = "Cliente actualizado correctamente.";
 
@@ -69,22 +79,16 @@ namespace PuntoVenta.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
-            var cliente = await _clienteRepository.ObtenerPorIdAsync(id);
-
-            if (cliente == null)
-                return NotFound();
-
-            if (await _clienteRepository.ExisteEnVentaAsync(id))
+            try
             {
-                TempData["Error"] =
-                    "No se puede eliminar este cliente porque tiene ventas registradas.";
+                await _clienteService.EliminarAsync(id);
 
-                return RedirectToAction(nameof(Index));
+                TempData["Mensaje"] = "Cliente eliminado correctamente.";
             }
-
-            await _clienteRepository.EliminarAsync(cliente);
-
-            TempData["Mensaje"] = "Cliente eliminado correctamente.";
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
 
             return RedirectToAction(nameof(Index));
         }

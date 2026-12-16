@@ -1,39 +1,45 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Domain.Entities;
-using PuntoVenta.Domain.Interfaces.Repositories;
 
 namespace PuntoVenta.Web.Controllers
 {
     public class ProductosController : Controller
     {
-        private readonly IProductoRepository _productoRepository;
-        private readonly ICategoriaRepository _categoriaRepository;
+        private readonly IProductoService _productoService;
+        private readonly ICategoriaService _categoriaService;
 
         public ProductosController(
-            IProductoRepository productoRepository,
-            ICategoriaRepository categoriaRepository)
+            IProductoService productoService,
+            ICategoriaService categoriaService)
         {
-            _productoRepository = productoRepository;
-            _categoriaRepository = categoriaRepository;
+            _productoService = productoService;
+            _categoriaService = categoriaService;
         }
 
         public async Task<IActionResult> Index(string? buscar)
         {
-            var productos = await _productoRepository.ObtenerTodosAsync();
-
-            if (!string.IsNullOrWhiteSpace(buscar))
-            {
-                productos = productos
-                    .Where(p => p.Nombre.Contains(
-                        buscar,
-                        StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-            }
+            var productos = await _productoService.ObtenerTodosAsync(buscar);
 
             ViewBag.Buscar = buscar;
 
             return View(productos);
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            var producto = await _productoService.ObtenerPorIdAsync(id);
+
+            if (producto == null)
+                return NotFound();
+
+            var categoria = await _categoriaService
+                .ObtenerPorIdAsync(producto.CategoriaId);
+
+            ViewBag.NombreCategoria = categoria?.Nombre ?? "Sin categoría";
+
+            return View(producto);
         }
 
         public async Task<IActionResult> Create()
@@ -48,7 +54,7 @@ namespace PuntoVenta.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _productoRepository.AgregarAsync(producto);
+                await _productoService.AgregarAsync(producto);
 
                 TempData["Mensaje"] = "Producto registrado correctamente.";
 
@@ -56,17 +62,19 @@ namespace PuntoVenta.Web.Controllers
             }
 
             await CargarCategorias();
+
             return View(producto);
         }
 
         public async Task<IActionResult> Edit(int id)
         {
-            var producto = await _productoRepository.ObtenerPorIdAsync(id);
+            var producto = await _productoService.ObtenerPorIdAsync(id);
 
             if (producto == null)
                 return NotFound();
 
             await CargarCategorias();
+
             return View(producto);
         }
 
@@ -79,7 +87,7 @@ namespace PuntoVenta.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                await _productoRepository.ActualizarAsync(producto);
+                await _productoService.ActualizarAsync(producto);
 
                 TempData["Mensaje"] = "Producto actualizado correctamente.";
 
@@ -87,6 +95,7 @@ namespace PuntoVenta.Web.Controllers
             }
 
             await CargarCategorias();
+
             return View(producto);
         }
 
@@ -94,29 +103,23 @@ namespace PuntoVenta.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
-            var producto = await _productoRepository.ObtenerPorIdAsync(id);
-
-            if (producto == null)
-                return NotFound();
-
-            if (await _productoRepository.ExisteEnVentaAsync(id))
+            try
             {
-                TempData["Error"] =
-                    "No se puede eliminar este producto porque ya está asociado a una venta.";
+                await _productoService.EliminarAsync(id);
 
-                return RedirectToAction(nameof(Index));
+                TempData["Mensaje"] = "Producto eliminado correctamente.";
             }
-
-            await _productoRepository.EliminarAsync(producto);
-
-            TempData["Mensaje"] = "Producto eliminado correctamente.";
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
 
             return RedirectToAction(nameof(Index));
         }
 
         private async Task CargarCategorias()
         {
-            var categorias = await _categoriaRepository.ObtenerTodosAsync();
+            var categorias = await _categoriaService.ObtenerTodosAsync();
 
             ViewBag.Categorias = new SelectList(
                 categorias,

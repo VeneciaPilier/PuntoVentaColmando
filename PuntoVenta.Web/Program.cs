@@ -16,6 +16,8 @@ builder.Services.AddScoped<VentaService>();
 builder.Services.AddScoped<IVentaService>(provider =>
     provider.GetRequiredService<VentaService>());
 builder.Services.AddScoped<IReporteService, ReporteService>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<IProductoService, ProductoService>();
 var app = builder.Build();
 // Maneja los errores inesperados mediante una página de error.
 
