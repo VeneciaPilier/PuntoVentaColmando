@@ -12,15 +12,27 @@
             <p>Consulta y registra las ventas de tu colmado.</p>
         </div>
 
-        <a asp-controller="Venta"
-           asp-action="Crear"
+        <a asp-controller="Venta" asp-action="Crear"
            class="btn-nueva-venta">
             + Registrar nueva venta
         </a>
     </div>
 
-    <div class="table-responsive">
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Exito"]
+        </div>
+    }
 
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="table-responsive">
         <table class="table">
             <thead>
                 <tr>
@@ -29,29 +41,33 @@
                     <th>Fecha</th>
                     <th>Cliente</th>
                     <th>Total</th>
+                    <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
 
             <tbody>
-
                 @foreach (var venta in Model)
                 {
                     <tr>
                         <td>#@venta.Id</td>
-
-                        <td>
-                            @(venta.Factura?.Numero ?? "Sin factura")
-                        </td>
-
-                        <td>
-                            @venta.Fecha.ToString("dd/MM/yyyy")
-                        </td>
-
+                        <td>@(venta.Factura?.Numero ?? "Sin factura")</td>
+                        <td>@venta.Fecha.ToString("dd/MM/yyyy")</td>
                         <td>@venta.Cliente?.Nombre</td>
 
                         <td class="venta-total">
                             RD$ @venta.Total.ToString("N2")
+                        </td>
+
+                        <td>
+                            @if (venta.Anulada)
+                            {
+                                <span class="estado-anulada">Anulada</span>
+                            }
+                            else
+                            {
+                                <span class="estado-activa">Activa</span>
+                            }
                         </td>
 
                         <td>
@@ -73,11 +89,21 @@
                                         Ver factura
                                     </a>
                                 }
-                                else
+
+                                @if (!venta.Anulada)
                                 {
-                                    <span class="text-muted">
-                                        Sin factura
-                                    </span>
+                                    <form asp-controller="Ventas"
+                                          asp-action="Anular"
+                                          asp-route-id="@venta.Id"
+                                          method="post"
+                                          onsubmit="return confirm('¿Seguro que deseas anular esta venta? Los productos serán devueltos al inventario.');">
+
+                                        <button type="submit"
+                                                class="btn-anular-venta">
+                                            Anular venta
+                                        </button>
+
+                                    </form>
                                 }
 
                             </div>
@@ -88,15 +114,12 @@
                 @if (!Model.Any())
                 {
                     <tr>
-                        <td colspan="6" class="ventas-vacias">
+                        <td colspan="7" class="ventas-vacias">
                             Todavía no hay ventas registradas.
                         </td>
                     </tr>
                 }
-
             </tbody>
         </table>
-
     </div>
-
 </div>

@@ -38,5 +38,27 @@ namespace PuntoVenta.Web.Controllers
 
             return View(factura);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Anular(int id)
+        {
+            try
+            {
+                await _ventaService.AnularVentaAsync(id);
+
+                TempData["Exito"] =
+                    "Venta anulada correctamente. El stock fue devuelto.";
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+            catch (Exception)
+            {
+                TempData["Error"] = "No se pudo anular la venta.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

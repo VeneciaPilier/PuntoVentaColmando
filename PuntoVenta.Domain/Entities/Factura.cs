@@ -16,5 +16,7 @@ namespace PuntoVenta.Domain.Entities
         public int VentaId { get; set; }
         public decimal Total { get; set; }
         public Venta? Venta { get; set; }
+
+
     }
 }

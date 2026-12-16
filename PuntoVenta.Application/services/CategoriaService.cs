@@ -1,36 +1,55 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Domain.Entities;
+using PuntoVenta.Domain.Interfaces.Repositories;
 
 namespace PuntoVenta.Application.Services
 {
-    public class CategoriaService
+    public class CategoriaService : ICategoriaService
     {
-        private List<Categoria> categorias = new List<Categoria>();
+        private readonly ICategoriaRepository _repository;
 
-        public void AgregarCategoria(Categoria categoria)
+        public CategoriaService(ICategoriaRepository repository)
         {
-            categorias.Add(categoria);
+            _repository = repository;
         }
 
-        public List<Categoria> ObtenerCategorias()
+        public async Task<List<Categoria>> ObtenerTodosAsync()
         {
-            return categorias;
+            return await _repository.ObtenerTodosAsync();
         }
 
-        public Categoria? BuscarCategoria(int id)
-        { 
-            return categorias.FirstOrDefault(c => c.Id == id);
+        public async Task<Categoria?> ObtenerPorIdAsync(int id)
+        {
+            return await _repository.ObtenerPorIdAsync(id);
         }
 
-        public void EliminarCategoria(int id)
+        public async Task AgregarAsync(Categoria categoria)
         {
-            Categoria? categoria = BuscarCategoria(id);
+            await _repository.AgregarAsync(categoria);
+        }
 
-            if (categoria != null)
+        public async Task ActualizarAsync(Categoria categoria)
+        {
+            await _repository.ActualizarAsync(categoria);
+        }
+
+        public async Task EliminarAsync(int id)
+        {
+            var categoria = await _repository.ObtenerPorIdAsync(id);
+
+            if (categoria == null)
             {
-                categorias.Remove(categoria);
+                throw new InvalidOperationException(
+                    "La categoría no existe.");
             }
+
+            if (await _repository.TieneProductosAsync(id))
+            {
+                throw new InvalidOperationException(
+                    "No se puede eliminar la categoría porque tiene productos asociados.");
+            }
+
+            await _repository.EliminarAsync(categoria);
         }
     }
 }

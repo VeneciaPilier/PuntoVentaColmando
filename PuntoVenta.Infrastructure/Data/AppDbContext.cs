@@ -27,6 +27,15 @@ namespace PuntoVenta.Infrastructure.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Venta>()
+    .Property(v => v.Anulada)
+    .HasDefaultValue(false)
+    .IsConcurrencyToken();
+            // Configuración del estado de las ventas
+            modelBuilder.Entity<Venta>()
+                .Property(v => v.Anulada)
+                .HasDefaultValue(false)
+                .IsConcurrencyToken();
 
             // Una categoría puede tener muchos productos
             modelBuilder.Entity<Producto>()

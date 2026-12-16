@@ -1,6 +1,13 @@
 ﻿@model PuntoVenta.Domain.Entities.Venta
 
 <h2>Detalle de Venta</h2>
+@if (Model.Anulada)
+{
+    <div class="alert alert-danger">
+        Esta venta fue anulada y sus productos
+        fueron devueltos al inventario.
+    </div>
+}
 
 <p><strong>Cliente:</strong> @Model.Cliente?.Nombre</p>
 <p><strong>Fecha:</strong> @Model.Fecha</p>

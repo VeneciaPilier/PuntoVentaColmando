@@ -5,6 +5,7 @@ namespace PuntoVenta.Application.Interfaces
 {
     public interface IVentaService
     {
+        Task AnularVentaAsync(int id);
         Task<List<Venta>> ObtenerTodosAsync();
 
         Task<Venta?> ObtenerPorIdAsync(int id);

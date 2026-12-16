@@ -9,6 +9,47 @@ namespace PuntoVenta.Application.Services
 {
     public class VentaService : IVentaService
     {
+        public async Task AnularVentaAsync(int id)
+        {
+            await _unitOfWork.IniciarTransaccionAsync();
+
+            try
+            {
+                var venta = await _ventaRepository.ObtenerPorIdAsync(id);
+
+                if (venta == null)
+                    throw new InvalidOperationException("La venta no existe.");
+
+                if (venta.Anulada)
+                    throw new InvalidOperationException("Esta venta ya fue anulada.");
+
+                venta.Anulada = true;
+                venta.FechaAnulacion = DateTime.Now;
+
+                await _unitOfWork.GuardarCambiosAsync();
+
+                foreach (var grupo in venta.DetalleVenta.GroupBy(d => d.ProductoId))
+                {
+                    var producto = await _productoRepository
+                        .ObtenerPorIdAsync(grupo.Key);
+
+                    if (producto == null)
+                        throw new InvalidOperationException("El producto no existe.");
+
+                    producto.Stock += grupo.Sum(d => d.Cantidad);
+
+                    await _productoRepository.ActualizarAsync(producto);
+                }
+
+                await _unitOfWork.GuardarCambiosAsync();
+                await _unitOfWork.ConfirmarTransaccionAsync();
+            }
+            catch
+            {
+                await _unitOfWork.RevertirTransaccionAsync();
+                throw;
+            }
+        }
         private readonly IVentaRepository _ventaRepository;
         private readonly IDetalleVentaRepository _detalleRepository;
         private readonly IFacturaRepository _facturaRepository;
@@ -45,7 +86,6 @@ IUnitOfWork unitOfWork)
             return await _facturaRepository.ObtenerPorIdAsync(id);
         }
 
-        // Validaciones y cálculos
         public bool TieneProductos(int cantidadProductos)
         {
             return cantidadProductos > 0;
@@ -113,7 +153,6 @@ IUnitOfWork unitOfWork)
                     productos.Add(producto.Id, producto);
                 }
 
-                // Calcular los detalles y el total
                 foreach (var detalle in detalles)
                 {
                     var producto = productos[detalle.ProductoId];
@@ -128,7 +167,6 @@ IUnitOfWork unitOfWork)
                 decimal total = CalcularTotal(
                     detalles.Select(d => d.Subtotal).ToList());
 
-                // Crear la venta
                 var venta = new Venta
                 {
                     Fecha = DateTime.Now,

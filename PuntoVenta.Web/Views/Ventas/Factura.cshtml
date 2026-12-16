@@ -7,6 +7,17 @@
 <div class="factura-contenedor">
 
     <div class="factura-documento">
+        @if (Model.Venta?.Anulada == true)
+        {
+            <div class="factura-anulada">
+                <h2>FACTURA ANULADA</h2>
+
+                <p>
+                    Fecha de anulación:
+                    @Model.Venta.FechaAnulacion?.ToString("dd/MM/yyyy hh:mm tt")
+                </p>
+            </div>
+        }
 
         <div class="factura-encabezado">
             <h1>PuntoVenta RD</h1>
