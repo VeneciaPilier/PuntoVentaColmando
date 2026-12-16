@@ -1,3 +1,5 @@
+using PuntoVenta.Application.Interfaces;
+using PuntoVenta.Application.Services;
 using PuntoVenta.Infrastructure;
 
 
@@ -8,6 +10,7 @@ builder.Services.AddControllersWithViews();
 
 
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 var app = builder.Build();
 
 // Maneja los errores inesperados mediante una página de error.
