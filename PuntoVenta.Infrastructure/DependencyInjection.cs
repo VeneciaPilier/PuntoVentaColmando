@@ -27,9 +27,7 @@ namespace PuntoVenta.Infrastructure
             services.AddScoped<IVentaRepository, VentaRepository>();
             services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
             services.AddScoped<IFacturaRepository, FacturaRepository>();
-
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-
             return services;
         }
     }

@@ -8,11 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Registrar los servicios de MVC.
 builder.Services.AddControllersWithViews();
 
-
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<ICategoriaService, CategoriaService>();
-var app = builder.Build();
 
+// Registrar el servicio de ventas.
+builder.Services.AddScoped<VentaService>();
+builder.Services.AddScoped<IVentaService>(provider =>
+    provider.GetRequiredService<VentaService>());
+
+var app = builder.Build();
 // Maneja los errores inesperados mediante una página de error.
 
 if (!app.Environment.IsDevelopment())

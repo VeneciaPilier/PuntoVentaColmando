@@ -3,17 +3,17 @@ using Microsoft.AspNetCore.Mvc;
 using PuntoVenta.Application.Services;
 using PuntoVenta.Domain.Entities;
 using PuntoVenta.Domain.Interfaces.Repositories;
-
+using PuntoVenta.Application.Interfaces;
 namespace PuntoVenta.Web.Controllers
 {
     public class VentaController : Controller
     {
-        private readonly VentaService _ventaService;
+        private readonly IVentaService _ventaService;
         private readonly IClienteRepository _clienteRepository;
         private readonly IProductoRepository _productoRepository;
 
         public VentaController(
-            VentaService ventaService,
+            IVentaService ventaService,
             IClienteRepository clienteRepository,
             IProductoRepository productoRepository)
         {
@@ -39,8 +39,8 @@ namespace PuntoVenta.Web.Controllers
                 var factura = await _ventaService.RegistrarVentaAsync(
                     clienteId, detalles);
 
-                return RedirectToAction("Confirmacion",
-                    new { id = factura.Id });
+                return RedirectToAction("Factura", "Ventas",
+     new { id = factura.Id });
             }
             catch (Exception ex)
             {
@@ -56,9 +56,6 @@ namespace PuntoVenta.Web.Controllers
             ViewBag.Productos = await _productoRepository.ObtenerTodosAsync();
         }
 
-        public IActionResult Confirmacion(int id)
-        {
-            return Content($"Venta registrada. Factura: {id}");
-        }
+        
     }
 }

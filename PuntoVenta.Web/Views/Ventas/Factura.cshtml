@@ -1,0 +1,87 @@
+﻿@model PuntoVenta.Domain.Entities.Factura
+
+@{
+    ViewData["Title"] = "Factura de venta";
+}
+
+<div class="factura-contenedor">
+
+    <div class="factura-documento">
+
+        <div class="factura-encabezado">
+            <h1>PuntoVenta RD</h1>
+            <p>Tu colmado, siempre al día.</p>
+
+            <h2>FACTURA DE VENTA</h2>
+            <span class="factura-numero">@Model.Numero</span>
+        </div>
+
+        <div class="factura-informacion">
+            <div>
+                <strong>Cliente:</strong>
+                <p>@Model.Venta?.Cliente?.Nombre</p>
+            </div>
+
+            <div>
+                <strong>Fecha:</strong>
+                <p>@Model.Fecha.ToString("dd/MM/yyyy hh:mm tt")</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table factura-tabla">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Venta != null)
+                    {
+                        foreach (var detalle in Model.Venta.DetalleVenta)
+                        {
+                            <tr>
+                                <td>@detalle.Producto?.Nombre</td>
+                                <td>@detalle.Cantidad</td>
+                                <td>RD$ @detalle.PrecioUnitario.ToString("N2")</td>
+                                <td>RD$ @detalle.Subtotal.ToString("N2")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="factura-total">
+            <span>TOTAL A PAGAR</span>
+            <strong>RD$ @Model.Total.ToString("N2")</strong>
+        </div>
+
+        <div class="factura-pie">
+            <h4>¡Gracias por su compra!</h4>
+            <p>Con sabor dominicano.</p>
+        </div>
+
+    </div>
+
+    <div class="factura-acciones">
+
+        <a asp-controller="Ventas"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Volver al listado
+        </a>
+
+        <button type="button"
+                class="btn btn-primary"
+                onclick="window.print()">
+            Imprimir factura
+        </button>
+
+    </div>
+
+</div>

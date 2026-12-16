@@ -1,42 +1,42 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using PuntoVenta.Infrastructure.Data;
+using PuntoVenta.Application.Interfaces;
 
 namespace PuntoVenta.Web.Controllers
 {
     public class VentasController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly IVentaService _ventaService;
 
-        public VentasController(AppDbContext context)
+        public VentasController(IVentaService ventaService)
         {
-            _context = context;
+            _ventaService = ventaService;
         }
 
         public async Task<IActionResult> Index()
         {
-            var ventas = await _context.Ventas
-                .Include(v => v.Cliente)
-                .Include(v => v.DetalleVenta)
-                .ThenInclude(d => d.Producto)
-                .ToListAsync();
+            var ventas = await _ventaService.ObtenerTodosAsync();
 
             return View(ventas);
         }
 
-        public IActionResult Detalle(int id)
+        public async Task<IActionResult> Detalle(int id)
         {
-            var venta = _context.Ventas
-                .Include(v => v.Cliente)
-                .Include(v => v.DetalleVenta)
-                .ThenInclude(d => d.Producto)
-                .FirstOrDefault(v => v.Id == id);
+            var venta = await _ventaService.ObtenerPorIdAsync(id);
 
             if (venta == null)
                 return NotFound();
 
             return View(venta);
         }
+
+        public async Task<IActionResult> Factura(int id)
+        {
+            var factura = await _ventaService.ObtenerFacturaAsync(id);
+
+            if (factura == null)
+                return NotFound();
+
+            return View(factura);
+        }
     }
 }
-

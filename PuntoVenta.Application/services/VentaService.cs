@@ -4,29 +4,45 @@ using System.Linq;
 using System.Threading.Tasks;
 using PuntoVenta.Domain.Entities;
 using PuntoVenta.Domain.Interfaces.Repositories;
-
+using PuntoVenta.Application.Interfaces;
 namespace PuntoVenta.Application.Services
 {
-    public class VentaService
+    public class VentaService : IVentaService
     {
         private readonly IVentaRepository _ventaRepository;
         private readonly IDetalleVentaRepository _detalleRepository;
         private readonly IFacturaRepository _facturaRepository;
         private readonly IProductoRepository _productoRepository;
-        private readonly unitOfWork _unitOfWork;
 
+
+        private readonly IUnitOfWork _unitOfWork;
         public VentaService(
             IVentaRepository ventaRepository,
             IDetalleVentaRepository detalleRepository,
             IFacturaRepository facturaRepository,
             IProductoRepository productoRepository,
-            UnitOfWork unitOfWork)
+IUnitOfWork unitOfWork)
         {
             _ventaRepository = ventaRepository;
             _detalleRepository = detalleRepository;
             _facturaRepository = facturaRepository;
             _productoRepository = productoRepository;
             _unitOfWork = unitOfWork;
+        }
+        
+        public async Task<List<Venta>> ObtenerTodosAsync()
+        {
+            return await _ventaRepository.ObtenerTodosAsync();
+        }
+
+        public async Task<Venta?> ObtenerPorIdAsync(int id)
+        {
+            return await _ventaRepository.ObtenerPorIdAsync(id);
+        }
+
+        public async Task<Factura?> ObtenerFacturaAsync(int id)
+        {
+            return await _facturaRepository.ObtenerPorIdAsync(id);
         }
 
         // Validaciones y cálculos
@@ -66,6 +82,9 @@ namespace PuntoVenta.Application.Services
 
             if (!TieneProductos(detalles.Count))
                 throw new Exception("Debe agregar al menos un producto.");
+
+            if (detalles.Any(d => d.Cantidad <= 0))
+                throw new Exception("La cantidad de cada producto debe ser mayor que cero.");
 
             await _unitOfWork.IniciarTransaccionAsync();
 
@@ -175,32 +194,6 @@ namespace PuntoVenta.Application.Services
             }
         }
 
-        private class unitOfWork
-        {
-            internal async Task ConfirmarTransaccionAsync()
-            {
-                throw new NotImplementedException();
-            }
 
-            internal async Task GuardarCambiosAsync()
-            {
-                throw new NotImplementedException();
-            }
-
-            internal async Task IniciarTransaccionAsync()
-            {
-                throw new NotImplementedException();
-            }
-
-            internal async Task RevertirTransaccionAsync()
-            {
-                throw new NotImplementedException();
-            }
-
-            public static implicit operator unitOfWork(UnitOfWork v)
-            {
-                throw new NotImplementedException();
-            }
-        }
     }
 }

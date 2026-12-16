@@ -4,9 +4,9 @@ namespace PuntoVenta.Domain.Interfaces.Repositories
 {
     public interface IUnitOfWork
     {
-        Task IniciarTransaccionAsync();
-
         Task<int> GuardarCambiosAsync();
+
+        Task IniciarTransaccionAsync();
 
         Task ConfirmarTransaccionAsync();
 

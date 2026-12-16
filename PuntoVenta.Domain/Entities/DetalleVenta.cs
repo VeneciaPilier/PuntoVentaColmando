@@ -15,6 +15,5 @@ namespace PuntoVenta.Domain.Entities
 
         public Venta? Venta { get; set; }
         public Producto? Producto { get; set; }
-        public int IdVenta { get; set; }
     }
 }

@@ -1,35 +1,102 @@
 ﻿@model IEnumerable<PuntoVenta.Domain.Entities.Venta>
 
-<h2>Listado de Ventas</h2>
+@{
+    ViewData["Title"] = "Listado de ventas";
+}
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Fecha</th>
-            <th>Cliente</th>
-            <th>Total</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
+<div class="ventas-listado">
 
-    <tbody>
-    @foreach(var venta in Model)
-    {
-        <tr>
-            <td>@venta.Id</td>
-            <td>@venta.Fecha.ToShortDateString()</td>
-            <td>@venta.Cliente?.Nombre</td>
-            <td>@venta.Total</td>
+    <div class="ventas-encabezado">
+        <div>
+            <h2>Listado de ventas</h2>
+            <p>Consulta y registra las ventas de tu colmado.</p>
+        </div>
 
-            <td>
-                <a asp-action="Detalle"
-                   asp-route-id="@venta.Id"
-                   class="btn btn-primary">
-                    Ver Detalle
-                </a>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
+        <a asp-controller="Venta"
+           asp-action="Crear"
+           class="btn-nueva-venta">
+            + Registrar nueva venta
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Factura</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var venta in Model)
+                {
+                    <tr>
+                        <td>#@venta.Id</td>
+
+                        <td>
+                            @(venta.Factura?.Numero ?? "Sin factura")
+                        </td>
+
+                        <td>
+                            @venta.Fecha.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>@venta.Cliente?.Nombre</td>
+
+                        <td class="venta-total">
+                            RD$ @venta.Total.ToString("N2")
+                        </td>
+
+                        <td>
+                            <div class="ventas-acciones">
+
+                                <a asp-controller="Ventas"
+                                   asp-action="Detalle"
+                                   asp-route-id="@venta.Id"
+                                   class="btn-detalle-venta">
+                                    Ver detalle
+                                </a>
+
+                                @if (venta.Factura != null)
+                                {
+                                    <a asp-controller="Ventas"
+                                       asp-action="Factura"
+                                       asp-route-id="@venta.Factura.Id"
+                                       class="btn-ver-factura">
+                                        Ver factura
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        Sin factura
+                                    </span>
+                                }
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="ventas-vacias">
+                            Todavía no hay ventas registradas.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

@@ -22,6 +22,11 @@ namespace PuntoVenta.Infrastructure.Repositories
         public async Task<Factura?> ObtenerPorIdAsync(int id)
         {
             return await _context.Facturas
+                .Include(f => f.Venta)
+                .ThenInclude(v => v!.Cliente)
+                .Include(f => f.Venta)
+                .ThenInclude(v => v!.DetalleVenta)
+                .ThenInclude(d => d.Producto)
                 .FirstOrDefaultAsync(f => f.Id == id);
         }
 
