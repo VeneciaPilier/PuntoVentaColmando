@@ -1,8 +1,98 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Bienvenido a PuntoVenta RD";
+    Layout = null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet"
+          href="~/css/bienvenida.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="marca">
+            🛒 PuntoVenta RD
+        </div>
+
+        <span>🇩🇴 Hecho para nuestros colmados</span>
+    </header>
+
+    <main class="bienvenida">
+
+        <section class="contenido">
+
+            <span class="etiqueta">
+                CON SABOR DOMINICANO
+            </span>
+
+            <h1>¡Qué lo qué, jefe!</h1>
+
+            <h2>Tu colmado, siempre al día.</h2>
+
+            <p>
+                Administra tus ventas, productos, categorías,
+                clientes e inventario desde un solo lugar.
+            </p>
+
+            <a asp-controller="Categorias"
+               asp-action="Index"
+               class="boton-entrar">
+                Entrar al sistema →
+            </a>
+
+            <p class="eslogan">
+                Menos libretas, más control.
+            </p>
+
+        </section>
+
+        <section class="imagen-colmado">
+
+            <img src="~/images/colmado.png"
+                 alt="Colmado tradicional dominicano" />
+
+             
+
+        </section>
+
+    </main>
+
+    <section class="beneficios">
+
+        <div>
+            <span>🛒</span>
+            <h3>Ventas</h3>
+            <p>Registra tus ventas fácilmente.</p>
+        </div>
+
+        <div>
+            <span>📦</span>
+            <h3>Inventario</h3>
+            <p>Mantén tus productos organizados.</p>
+        </div>
+
+        <div>
+            <span>📊</span>
+            <h3>Reportes</h3>
+            <p>Conoce el movimiento de tu negocio.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        PuntoVenta RD · De nuestra gente, para nuestra gente. 🇩🇴
+    </footer>
+
+</body>
+</html>
