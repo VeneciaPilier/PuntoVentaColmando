@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Panel principal";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - PuntoVenta RD</title>
+
+    <link rel="stylesheet"
+          href="~/css/panel.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <aside class="menu-lateral">
+
+        <div class="marca">
+            🛒 PuntoVenta RD
+            <small>Tu colmado digital</small>
+        </div>
+
+        <p class="titulo-menu">MENÚ PRINCIPAL</p>
+
+        <nav>
+
+            <a asp-controller="Home"
+               asp-action="Panel"
+               class="activo">
+                🏠 Panel principal
+            </a>
+
+            <a asp-controller="Categorias"
+               asp-action="Index">
+                🏷️ Categorías
+            </a>
+
+            <a asp-controller="Productos"
+               asp-action="Index">
+                📦 Productos
+            </a>
+
+            <a asp-controller="Clientes"
+               asp-action="Index">
+                👥 Clientes
+            </a>
+
+            <a asp-controller="Ventas"
+               asp-action="Index">
+                🛒 Ventas
+            </a>
+
+        </nav>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="volver">
+            ← Volver al inicio
+        </a>
+
+    </aside>
+
+    <main class="contenido-principal">
+        
+        <header class="encabezado-panel">
+            <h2>Panel principal</h2>
+            <span>🇩🇴 PuntoVenta RD</span>^
+        </header>
+
+        <section class="saludo">
+
+            <div>
+                <h1>¡Estamos activos, jefe!</h1>
+
+               
+
+             
+            </div>
+
+            <img src="~/images/colmado.png"
+                 alt="Colmado dominicano" />
+
+        </section>
+
+        <h2 class="titulo-modulos">
+            Módulos del sistema
+        </h2>
+
+        <section class="modulos">
+
+            <a asp-controller="Categorias"
+               asp-action="Index"
+               class="modulo">
+
+                <span class="icono">🏷️</span>
+                <h3>Categorías</h3>
+                <p>Organiza tus productos por categorías.</p>
+                <strong>Acceder →</strong>
+
+            </a>
+
+            <a asp-controller="Productos"
+               asp-action="Index"
+               class="modulo">
+
+                <span class="icono">📦</span>
+                <h3>Productos</h3>
+                <p>Administra tus productos e inventario.</p>
+                <strong>Acceder →</strong>
+
+            </a>
+
+            <a asp-controller="Clientes"
+               asp-action="Index"
+               class="modulo">
+
+                <span class="icono">👥</span>
+                <h3>Clientes</h3>
+                <p>Gestiona la información de tus clientes.</p>
+                <strong>Acceder →</strong>
+
+            </a>
+
+            <a asp-controller="Ventas"
+               asp-action="Index"
+               class="modulo">
+
+                <span class="icono">🛒</span>
+                <h3>Ventas</h3>
+                <p>Registra y consulta tus ventas.</p>
+                <strong>Acceder →</strong>
+
+            </a>
+
+        </section>
+
+        <footer>
+          Colmado La esquina
+        </footer>
+
+    </main>
+
+</body>
+</html>

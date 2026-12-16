@@ -1,0 +1,266 @@
+﻿:root {
+    --azul: #102a43;
+    --rojo: #c52233;
+    --crema: #fffaf0;
+    --dorado: #eab54f;
+    --blanco: #ffffff;
+    --gris: #526477;
+}
+
+body.sistema {
+    margin: 0;
+    background-color: var(--crema);
+    color: var(--azul);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+.sistema .menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background-color: var(--azul);
+    color: var(--blanco);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 4px solid var(--rojo);
+}
+
+.sistema .marca {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+    .sistema .marca small {
+        display: block;
+        font-size: 13px;
+        font-weight: normal;
+        color: #b7c9dc;
+        margin-top: 7px;
+    }
+
+.sistema .titulo-menu {
+    color: #b7c9dc;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.sistema .menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sistema .menu-lateral a {
+    display: block;
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+    .sistema .menu-lateral a:hover {
+        background-color: #234563;
+    }
+
+    .sistema .menu-lateral a.activo {
+        background-color: var(--rojo);
+    }
+
+.sistema .menu-lateral .volver {
+    margin-top: auto;
+    border: 1px solid #526477;
+}
+
+
+.sistema .contenido-principal {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.sistema .encabezado-sistema {
+    background-color: var(--blanco);
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 3px solid var(--dorado);
+}
+
+    .sistema .encabezado-sistema strong {
+        font-size: 21px;
+    }
+
+    .sistema .encabezado-sistema small {
+        display: block;
+        color: var(--gris);
+        font-size: 13px;
+    }
+
+    .sistema .encabezado-sistema span {
+        color: var(--gris);
+        font-size: 14px;
+    }
+
+
+.sistema .contenido-modulo {
+    margin: 30px;
+    padding: 30px;
+    background-color: var(--blanco);
+    border: 1px solid #e9e4db;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+    .sistema .contenido-modulo h1 {
+        color: var(--azul);
+        font-size: 32px;
+        font-weight: 750;
+        margin-bottom: 15px;
+    }
+
+
+.sistema .table {
+    vertical-align: middle;
+    margin-top: 20px;
+}
+
+    .sistema .table thead th {
+        background-color: var(--azul);
+        color: var(--blanco);
+        padding: 15px;
+        border-color: var(--azul);
+    }
+
+    .sistema .table td {
+        padding: 14px;
+    }
+
+    .sistema .table tbody tr:hover td {
+        background-color: #fff8e9;
+    }
+
+
+.sistema .btn {
+    border-radius: 9px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sistema .btn-primary {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+}
+
+    .sistema .btn-primary:hover {
+        background-color: #a91b2a;
+        border-color: #a91b2a;
+    }
+
+.sistema .btn-secondary {
+    background-color: var(--gris);
+    border-color: var(--gris);
+}
+
+.sistema .btn-warning {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--azul);
+}
+
+
+
+.sistema .form-control,
+.sistema .form-select {
+    border-radius: 9px;
+    padding: 11px 14px;
+    border: 1px solid #ced6df;
+}
+
+    .sistema .form-control:focus,
+    .sistema .form-select:focus {
+        border-color: var(--azul);
+        box-shadow: 0 0 0 3px rgba(16, 42, 67, 0.12);
+    }
+
+.sistema .form-label {
+    font-weight: 600;
+    color: var(--azul);
+}
+
+
+.sistema .alert {
+    border-radius: 10px;
+}
+
+
+.sistema .pie-sistema {
+    padding: 20px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+
+@media (max-width: 768px) {
+
+    .sistema .menu-lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 4px solid var(--rojo);
+    }
+
+        .sistema .menu-lateral .volver {
+            margin-top: 20px;
+        }
+
+    .sistema .contenido-principal {
+        margin-left: 0;
+    }
+
+    .sistema .encabezado-sistema {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .sistema .contenido-modulo {
+        margin: 15px;
+        padding: 18px;
+    }
+
+        .sistema .contenido-modulo h1 {
+            font-size: 26px;
+        }
+}
+
+.sistema a:focus-visible,
+.sistema button:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sistema * {
+        transition: none !important;
+    }
+}
