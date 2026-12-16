@@ -1,0 +1,149 @@
+﻿@using PuntoVenta.Domain.Entities
+
+@{
+    ViewData["Title"] = "Registrar venta";
+}
+
+<h2>Registrar nueva venta</h2>
+
+<form asp-controller="Venta" asp-action="Crear" method="post">
+
+    <div class="mb-3">
+        <label for="clienteId">Cliente</label>
+
+        <select name="clienteId" id="clienteId"
+                class="form-control" required>
+            <option value="">Seleccione un cliente</option>
+
+            @foreach (var cliente in ViewBag.Clientes)
+            {
+                <option value="@cliente.Id">
+                    @cliente.Nombre
+                </option>
+            }
+        </select>
+    </div>
+
+    <h4>Productos</h4>
+
+    <table class="table" id="tablaProductos">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    <select name="detalles[0].ProductoId"
+                            class="form-control producto" required>
+                        <option value="">Seleccione un producto</option>
+
+                        @foreach (var producto in ViewBag.Productos)
+                        {
+                            <option value="@producto.Id"
+                                    data-precio="@producto.Precio">
+                                @producto.Nombre - RD$ @producto.Precio
+                            </option>
+                        }
+                    </select>
+                </td>
+
+                <td>
+                    <input type="number"
+                           name="detalles[0].Cantidad"
+                           class="form-control cantidad"
+                           min="1" value="1" required />
+                </td>
+
+                <td class="subtotal">RD$ 0.00</td>
+
+                <td>
+                    <button type="button"
+                            class="btn btn-danger eliminar">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button type="button" id="agregar"
+            class="btn btn-secondary">
+        Agregar producto
+    </button>
+
+    <h3>Total: RD$ <span id="total">0.00</span></h3>
+
+    <button type="submit" class="btn btn-primary">
+        Registrar venta
+    </button>
+
+</form>
+
+<script>
+    let contador = 1;
+
+    const tabla = document.querySelector("#tablaProductos tbody");
+
+    document.getElementById("agregar").addEventListener("click", function () {
+
+        const fila = tabla.rows[0].cloneNode(true);
+
+        fila.querySelectorAll("select, input").forEach(elemento => {
+            elemento.name = elemento.name.replace(/\[\d+\]/, `[${contador}]`);
+            elemento.value = "";
+        });
+
+        fila.querySelector(".subtotal").textContent = "RD$ 0.00";
+
+        tabla.appendChild(fila);
+
+        contador++;
+    });
+
+    tabla.addEventListener("click", function (evento) {
+
+        if (evento.target.classList.contains("eliminar")) {
+
+            if (tabla.rows.length > 1) {
+                evento.target.closest("tr").remove();
+                calcularTotal();
+            }
+        }
+    });
+
+    tabla.addEventListener("input", calcularTotal);
+    tabla.addEventListener("change", calcularTotal);
+
+    function calcularTotal() {
+
+        let total = 0;
+
+        tabla.querySelectorAll("tr").forEach(fila => {
+
+            const producto = fila.querySelector(".producto");
+            const cantidad = fila.querySelector(".cantidad");
+
+            const precio = Number(
+                producto.selectedOptions[0]?.dataset.precio || 0
+            );
+
+            const unidades = Number(cantidad.value || 0);
+
+            const subtotal = precio * unidades;
+
+            fila.querySelector(".subtotal").textContent =
+                "RD$ " + subtotal.toFixed(2);
+
+            total += subtotal;
+        });
+
+        document.getElementById("total").textContent =
+            total.toFixed(2);
+    }
+</script>
