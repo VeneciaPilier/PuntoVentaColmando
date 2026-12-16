@@ -29,6 +29,9 @@ namespace PuntoVenta.Domain.Interfaces.Repositories
         Task AgregarAsync(Categoria categoria);
         Task ActualizarAsync(Categoria categoria);
         Task EliminarAsync(Categoria categoria);
+        Task<bool> TieneProductosAsync(int id);
+
+
 
 
     }

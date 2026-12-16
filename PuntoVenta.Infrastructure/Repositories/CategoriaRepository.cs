@@ -62,5 +62,11 @@ namespace PuntoVenta.Infrastructure.Repositories
             _context.Categorias.Remove(categoria);
             await _context.SaveChangesAsync();
         }
+            // Comprueba si una categoría tiene productos asociados.
+public async Task<bool> TieneProductosAsync(int id)
+        {
+            return await _context.Productos
+                .AnyAsync(p => p.CategoriaId == id);
+        }
     }
 }

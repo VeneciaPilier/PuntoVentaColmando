@@ -1,3 +1,5 @@
+using PuntoVenta.Application.Interfaces;
+using PuntoVenta.Application.Services;
 using PuntoVenta.Infrastructure;
 
 
@@ -5,7 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Registrar los servicios de MVC.
 builder.Services.AddControllersWithViews();
-object value = PuntoVenta.Infrastructure.DependencyInjectionHelpers.AddInfrastructure(builder.Services, (IConfiguration)builder.Configuration);
+
+
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 var app = builder.Build();
 
 // Maneja los errores inesperados mediante una página de error.
