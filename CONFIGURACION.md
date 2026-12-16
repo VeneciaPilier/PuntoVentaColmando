@@ -1,6 +1,6 @@
 # Guía de instalación y configuración
 
-Esta guía explica cómo configurar el entorno de desarrollo y la base de datos del proyecto PuntoVenta.
+Esta guía explica cómo configurar el entorno de desarrollo y la base de datos del sistema PuntoVenta para el Colmado La Esquina.
 
 ## 1. Requisitos previos
 
@@ -8,13 +8,24 @@ Esta guía explica cómo configurar el entorno de desarrollo y la base de datos 
 - SDK de .NET 10.
 - Docker Desktop.
 - Git.
+- Entity Framework Core CLI.
 - DBeaver (opcional, para visualizar la base de datos).
+
+Para instalar la herramienta de Entity Framework Core, ejecutar:
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.16
+```
+
+Si ya está instalada, verificar su versión:
+
+```powershell
+dotnet ef --version
+```
 
 ## 2. Configurar las variables de entorno
 
-En la carpeta raíz del proyecto, crear una copia del archivo `.env.example` y nombrarla `.env`.
-
-Desde PowerShell:
+Desde la carpeta raíz del proyecto, crear una copia del archivo `.env.example` y nombrarla `.env`.
 
 ```powershell
 Copy-Item .env.example .env
@@ -26,13 +37,13 @@ Abrir el archivo `.env` y establecer una contraseña segura:
 MSSQL_SA_PASSWORD=TuContraseñaSegura123!
 ```
 
-La contraseña debe contener mayúsculas, minúsculas, números y caracteres especiales.
+La contraseña mostrada es únicamente un ejemplo. Se recomienda utilizar una contraseña propia que contenga mayúsculas, minúsculas, números y caracteres especiales.
 
 El archivo `.env` no debe subirse a GitHub.
 
 ## 3. Iniciar SQL Server con Docker
 
-Abrir Docker Desktop y ejecutar desde la raíz del proyecto:
+Abrir Docker Desktop y ejecutar desde la carpeta raíz del proyecto:
 
 ```powershell
 docker compose up -d
@@ -48,7 +59,7 @@ Esperar a que SQL Server termine de inicializarse antes de continuar.
 
 ## 4. Configurar la cadena de conexión
 
-En Visual Studio, hacer clic derecho sobre `PuntoVenta.Web` y seleccionar **Administrar secretos de usuario**.
+En Visual Studio, hacer clic derecho sobre el proyecto `PuntoVenta.Web` y seleccionar **Administrar secretos de usuario (Manage User Secrets)**.
 
 Agregar la siguiente configuración:
 
@@ -60,21 +71,43 @@ Agregar la siguiente configuración:
 }
 ```
 
-Reemplazar `TU_CONTRASEÑA` por la contraseña establecida en el archivo `.env`.
+Reemplazar `TU_CONTRASEÑA` por la misma contraseña establecida en el archivo `.env`.
 
-## 5. Crear la base de datos
-
-Abrir la consola del Administrador de paquetes NuGet en Visual Studio y ejecutar:
+También se puede realizar esta configuración desde la terminal:
 
 ```powershell
-Update-Database -Project PuntoVenta.Infrastructure -StartupProject PuntoVenta.Web
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=127.0.0.1,1433;Database=PuntoVentaDB;User Id=sa;Password=TU_CONTRASEÑA;TrustServerCertificate=True;" --project PuntoVenta.Web
+```
+
+No es necesario colocar la contraseña real en `appsettings.json`, ya que User Secrets permite almacenarla localmente sin incluirla en el repositorio.
+
+## 5. Restaurar los paquetes y compilar
+
+Desde la carpeta raíz del proyecto, ejecutar:
+
+```powershell
+dotnet restore PuntoVenta1.slnx
+```
+
+Verificar que el proyecto compile correctamente:
+
+```powershell
+dotnet build PuntoVenta1.slnx
+```
+
+## 6. Crear la base de datos
+
+Aplicar las migraciones existentes mediante el siguiente comando:
+
+```powershell
+dotnet ef database update --project PuntoVenta.Infrastructure --startup-project PuntoVenta.Web -- --environment Development
 ```
 
 Entity Framework Core creará automáticamente la base de datos, las tablas, sus relaciones y los datos iniciales.
 
-No es necesario generar una nueva migración, ya que las migraciones están incluidas en el repositorio.
+No es necesario generar nuevas migraciones, ya que estas se encuentran incluidas en el repositorio.
 
-## 6. Conectar DBeaver (opcional)
+## 7. Conectar DBeaver (opcional)
 
 Crear una conexión de Microsoft SQL Server utilizando los siguientes datos:
 
@@ -90,11 +123,19 @@ Crear una conexión de Microsoft SQL Server utilizando los siguientes datos:
 
 Presionar **Test Connection** para verificar la conexión.
 
-## 7. Ejecutar el proyecto
+## 8. Ejecutar el proyecto
 
-Establecer `PuntoVenta.Web` como proyecto de inicio en Visual Studio y presionar `F5` o `Ctrl + F5`.
+Desde la terminal, ejecutar:
 
-## 8. Detener la base de datos
+```powershell
+dotnet run --project PuntoVenta.Web -- --environment Development
+```
+
+Abrir en el navegador la dirección que aparece en la terminal.
+
+También se puede ejecutar desde Visual Studio, estableciendo `PuntoVenta.Web` como proyecto de inicio y presionando F5 o Ctrl + F5.
+
+## 9. Detener la base de datos
 
 Para detener SQL Server sin eliminar los datos:
 
@@ -108,10 +149,36 @@ Para iniciarlo nuevamente:
 docker compose up -d
 ```
 
-## 9. Consideraciones de seguridad
+## 10. Solución de problemas frecuentes
+
+### El comando dotnet ef no se reconoce
+
+Instalar la herramienta:
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.16
+```
+
+Si es necesario, cerrar y volver a abrir la terminal.
+
+### Error de conexión con SQL Server
+
+Verificar que:
+
+- Docker Desktop esté ejecutándose.
+- El contenedor de SQL Server esté activo.
+- El puerto 1433 esté disponible.
+- SQL Server haya terminado de inicializarse.
+- La contraseña de User Secrets coincida con la configurada en `.env` al inicializar SQL Server.
+- Las migraciones hayan sido aplicadas.
+
+Si se utiliza un volumen de Docker existente, cambiar la contraseña en `.env` no modifica automáticamente la contraseña almacenada en SQL Server.
+
+## 11. Consideraciones de seguridad
 
 - No subir el archivo `.env` al repositorio.
 - No colocar contraseñas reales en `appsettings.json`.
 - Utilizar User Secrets para almacenar la cadena de conexión.
+- Cambiar cualquier contraseña que haya sido expuesta públicamente.
 - No eliminar los volúmenes de Docker si se desea conservar los datos.
 - Esta configuración está destinada al entorno de desarrollo local.
