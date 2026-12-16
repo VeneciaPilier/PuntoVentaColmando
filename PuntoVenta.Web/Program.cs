@@ -5,9 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Registrar los servicios de MVC.
 builder.Services.AddControllersWithViews();
-
-
-builder.Services.AddInfrastructure(builder.Configuration);
+object value = PuntoVenta.Infrastructure.DependencyInjectionHelpers.AddInfrastructure(builder.Services, (IConfiguration)builder.Configuration);
 var app = builder.Build();
 
 // Maneja los errores inesperados mediante una página de error.
