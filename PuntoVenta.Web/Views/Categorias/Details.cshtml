@@ -1,0 +1,34 @@
+﻿@model PuntoVenta.Domain.Entities.Categoria
+
+@{
+    ViewData["Title"] = "Detalles de la categoría";
+}
+
+<h1>Detalles de la categoría</h1>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">
+        @(Model.Descripcion ?? "Sin descripción")
+    </dd>
+
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+    Editar
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Volver al listado
+</a>

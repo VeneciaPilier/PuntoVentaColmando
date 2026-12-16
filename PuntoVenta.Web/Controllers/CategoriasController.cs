@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Domain.Entities;
-using PuntoVenta.Web.Views.ViewModels;
-
+using PuntoVenta.Web.ViewModels;
 namespace PuntoVenta.Web.Controllers
 {
     public class CategoriasController : Controller

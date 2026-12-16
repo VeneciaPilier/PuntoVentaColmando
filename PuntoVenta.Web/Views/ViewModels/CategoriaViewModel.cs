@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PuntoVenta.Web.Views.ViewModels
+namespace PuntoVenta.Web.ViewModels
 {
     public class CategoriaViewModel
     {
