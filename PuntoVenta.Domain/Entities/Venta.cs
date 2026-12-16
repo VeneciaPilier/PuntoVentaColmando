@@ -24,8 +24,8 @@ Detalle 3: Jugo.
 
 new List<DetalleVenta>() inicializa esa colección vacía para poder agregar detalles posteriormente.*/
 
-        public ICollection<DetalleVenta>? DetalleVenta { get; set; }
-        =new List<DetalleVenta>();
+        public ICollection<DetalleVenta> DetalleVenta { get; set; }
+            = new List<DetalleVenta>();
 
         public Factura? Factura { get; set; }
     }
