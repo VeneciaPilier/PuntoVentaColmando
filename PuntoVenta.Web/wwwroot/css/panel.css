@@ -19,7 +19,6 @@ body {
     color: var(--azul);
 }
 
-/* Menú lateral */
 
 .menu-lateral {
     position: fixed;
@@ -89,7 +88,6 @@ body {
     background-color: #234563;
 }
 
-/* Contenido principal */
 
 .contenido-principal {
     margin-left: 260px;
@@ -112,7 +110,6 @@ body {
         font-size: 14px;
     }
 
-/* Tarjeta de bienvenida */
 
 .saludo {
     background: linear-gradient( 120deg, #102a43, #234563 );
@@ -151,7 +148,6 @@ body {
         border: 4px solid var(--blanco);
     }
 
-/* Módulos del sistema */
 
 .titulo-modulos {
     margin-top: 35px;
@@ -211,7 +207,6 @@ body {
     font-size: 14px;
 }
 
-/* Pie de página */
 
 footer {
     margin-top: auto;
@@ -222,7 +217,6 @@ footer {
     font-size: 13px;
 }
 
-/* Adaptación para celulares */
 
 @media (max-width: 768px) {
 
@@ -266,5 +260,123 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
+    }
+}
+/* Reportes del negocio */
+
+.reportes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.reporte {
+    background: var(--blanco);
+    border: 1px solid #e9e4db;
+    border-radius: 18px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.reporte-completo {
+    grid-column: 1 / -1;
+}
+
+.reporte h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.reporte p {
+    color: var(--gris);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.filtro-fechas {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .filtro-fechas label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .filtro-fechas input {
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-family: inherit;
+    }
+
+    .filtro-fechas button {
+        background: var(--rojo);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 25px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+.resumen-ventas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .resumen-ventas div {
+        background: var(--crema);
+        border-left: 4px solid var(--dorado);
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .resumen-ventas p {
+        margin-bottom: 8px;
+    }
+
+.tabla-reporte {
+    overflow-x: auto;
+}
+
+.reporte table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.reporte th {
+    background: var(--azul);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.reporte td {
+    padding: 12px;
+    border-bottom: 1px solid #e9e4db;
+}
+
+.reporte tbody tr:hover {
+    background: var(--crema);
+}
+
+.stock-bajo {
+    color: var(--rojo) !important;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .reportes,
+    .resumen-ventas {
+        grid-template-columns: 1fr;
     }
 }

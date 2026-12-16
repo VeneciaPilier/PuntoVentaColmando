@@ -10,7 +10,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - PuntoVenta RD</title>
+    <title>@ViewData["Title"] - Colmado La esquina </title>
 
     <link rel="stylesheet"
           href="~/css/panel.css"
@@ -22,8 +22,8 @@
     <aside class="menu-lateral">
 
         <div class="marca">
-            🛒 PuntoVenta RD
-            <small>Tu colmado digital</small>
+            🛒 Colmado La esquina
+   
         </div>
 
         <p class="titulo-menu">MENÚ PRINCIPAL</p>
@@ -70,7 +70,7 @@
         
         <header class="encabezado-panel">
             <h2>Panel principal</h2>
-            <span>🇩🇴 PuntoVenta RD</span>^
+            <span>Colmado La esquina </span>
         </header>
 
         <section class="saludo">
@@ -88,61 +88,187 @@
 
         </section>
 
-        <h2 class="titulo-modulos">
-            Módulos del sistema
-        </h2>
+        <h2 class="titulo-modulos">Reportes del negocio</h2>
 
-        <section class="modulos">
+        @{
+            var ventas = (List<PuntoVenta.Domain.Entities.Venta>)
+                ViewBag.Ventas;
 
-            <a asp-controller="Categorias"
-               asp-action="Index"
-               class="modulo">
+            var pocoStock = (List<PuntoVenta.Domain.Entities.Producto>)
+                ViewBag.PocoStock;
 
-                <span class="icono">🏷️</span>
-                <h3>Categorías</h3>
-                <p>Organiza tus productos por categorías.</p>
-                <strong>Acceder →</strong>
+            var masVendidos = (List<(string Nombre, int Cantidad)>)
+                ViewBag.MasVendidos;
+        }
 
-            </a>
+        <section class="reportes">
 
-            <a asp-controller="Productos"
-               asp-action="Index"
-               class="modulo">
+            <!-- Ventas por fechas -->
 
-                <span class="icono">📦</span>
-                <h3>Productos</h3>
-                <p>Administra tus productos e inventario.</p>
-                <strong>Acceder →</strong>
+            <div class="reporte reporte-completo">
 
-            </a>
+                <h3>📅 Ventas por rango de fechas</h3>
 
-            <a asp-controller="Clientes"
-               asp-action="Index"
-               class="modulo">
+                <form asp-controller="Home"
+                      asp-action="Panel"
+                      method="get"
+                      class="filtro-fechas">
 
-                <span class="icono">👥</span>
-                <h3>Clientes</h3>
-                <p>Gestiona la información de tus clientes.</p>
-                <strong>Acceder →</strong>
+                    <div>
+                        <label>Desde</label>
+                        <input type="date" name="desde"
+                               value="@ViewBag.Desde" required />
+                    </div>
 
-            </a>
+                    <div>
+                        <label>Hasta</label>
+                        <input type="date" name="hasta"
+                               value="@ViewBag.Hasta" required />
+                    </div>
 
-            <a asp-controller="Ventas"
-               asp-action="Index"
-               class="modulo">
+                    <button type="submit">Consultar</button>
 
-                <span class="icono">🛒</span>
-                <h3>Ventas</h3>
-                <p>Registra y consulta tus ventas.</p>
-                <strong>Acceder →</strong>
+                </form>
 
-            </a>
+                @if (ViewBag.Error != null)
+                {
+                    <p class="stock-bajo">@ViewBag.Error</p>
+                }
+
+                <div class="resumen-ventas">
+                    <div>
+                        <p>Ventas realizadas</p>
+                        <h2>@ViewBag.TotalVentas</h2>
+                    </div>
+
+                    <div>
+                        <p>Total vendido</p>
+                        <h2>RD$ @(((decimal)ViewBag.TotalVendido).ToString("N2"))</h2>
+                    </div>
+                </div>
+
+                <div class="tabla-reporte">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var venta in ventas)
+                            {
+                                <tr>
+                                    <td>@venta.Factura?.Numero</td>
+                                    <td>@venta.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td>@venta.Cliente?.Nombre</td>
+                                    <td>RD$ @venta.Total.ToString("N2")</td>
+                                </tr>
+                            }
+
+                            @if (!ventas.Any())
+                            {
+                                <tr>
+                                    <td colspan="4">
+                                        No hay ventas en estas fechas.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Productos con poco stock -->
+
+            <div class="reporte">
+
+                <h3>📦 Productos con poco stock</h3>
+                <p>Productos con 5 unidades o menos.</p>
+
+                <div class="tabla-reporte">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var producto in pocoStock)
+                            {
+                                <tr>
+                                    <td>@producto.Nombre</td>
+                                    <td>@producto.Stock</td>
+                                    <td class="stock-bajo">
+                                        @(producto.Stock == 0
+                                            ? "Agotado"
+                                            : "Stock bajo")
+                                    </td>
+                                </tr>
+                            }
+
+                            @if (!pocoStock.Any())
+                            {
+                                <tr>
+                                    <td colspan="3">
+                                        No hay productos con poco stock.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Productos más vendidos -->
+
+            <div class="reporte">
+
+                <h3>🏆 Productos más vendidos</h3>
+                <p>Los 5 productos con más unidades vendidas.</p>
+
+                <div class="tabla-reporte">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Unidades vendidas</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var producto in masVendidos)
+                            {
+                                <tr>
+                                    <td>@producto.Nombre</td>
+                                    <td>@producto.Cantidad</td>
+                                </tr>
+                            }
+
+                            @if (!masVendidos.Any())
+                            {
+                                <tr>
+                                    <td colspan="2">
+                                        Todavía no hay productos vendidos.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
 
         </section>
-
-        <footer>
-          Colmado La esquina
-        </footer>
+       
 
     </main>
 

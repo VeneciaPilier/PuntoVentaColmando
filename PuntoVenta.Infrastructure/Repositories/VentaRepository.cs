@@ -34,6 +34,8 @@ namespace PuntoVenta.Infrastructure.Repositories
             return await _context.Ventas
                 .Include(v => v.Cliente)
                 .Include(v => v.Factura)
+                .Include(v => v.DetalleVenta)
+                .ThenInclude(d => d.Producto)
                 .OrderByDescending(v => v.Fecha)
                 .ToListAsync();
         }
