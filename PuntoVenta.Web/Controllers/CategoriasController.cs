@@ -42,7 +42,7 @@ namespace PuntoVenta.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CategoriaViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 return View(model);
             }
