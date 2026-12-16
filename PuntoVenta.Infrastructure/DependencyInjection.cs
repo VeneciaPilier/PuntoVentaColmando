@@ -20,10 +20,15 @@ namespace PuntoVenta.Infrastructure
                         "No se encontró la cadena de conexión.")
                 ));
 
-            // Registro de repositorios
             services.AddScoped<ICategoriaRepository, CategoriaRepository>();
             services.AddScoped<IProductoRepository, ProductoRepository>();
             services.AddScoped<IClienteRepository, ClienteRepository>();
+
+            services.AddScoped<IVentaRepository, VentaRepository>();
+            services.AddScoped<IDetalleVentaRepository, DetalleVentaRepository>();
+            services.AddScoped<IFacturaRepository, FacturaRepository>();
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }
