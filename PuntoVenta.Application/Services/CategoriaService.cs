@@ -25,11 +25,44 @@ namespace PuntoVenta.Application.Services
 
         public async Task AgregarAsync(Categoria categoria)
         {
+            categoria.Nombre = categoria.Nombre.Trim();
+
+            var categorias = await _repository.ObtenerTodosAsync();
+
+            bool existe = categorias.Any(c =>
+                string.Equals(
+                    c.Nombre.Trim(),
+                    categoria.Nombre,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (existe)
+            {
+                throw new InvalidOperationException(
+                    "Ya existe una categoría con ese nombre.");
+            }
+
             await _repository.AgregarAsync(categoria);
         }
 
         public async Task ActualizarAsync(Categoria categoria)
         {
+            categoria.Nombre = categoria.Nombre.Trim();
+
+            var categorias = await _repository.ObtenerTodosAsync();
+
+            bool existe = categorias.Any(c =>
+                c.Id != categoria.Id &&
+                string.Equals(
+                    c.Nombre.Trim(),
+                    categoria.Nombre,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (existe)
+            {
+                throw new InvalidOperationException(
+                    "Ya existe una categoría con ese nombre.");
+            }
+
             await _repository.ActualizarAsync(categoria);
         }
 

@@ -13,12 +13,15 @@ namespace PuntoVenta.Web.Controllers
             _clienteService = clienteService;
         }
 
+        // Mostrar todos los clientes.
         public async Task<IActionResult> Index()
         {
             var clientes = await _clienteService.ObtenerTodosAsync();
+
             return View(clientes);
         }
 
+        // Mostrar los detalles de un cliente.
         public async Task<IActionResult> Details(int id)
         {
             var cliente = await _clienteService.ObtenerPorIdAsync(id);
@@ -29,11 +32,14 @@ namespace PuntoVenta.Web.Controllers
             return View(cliente);
         }
 
+        // Mostrar el formulario de creación.
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
+        // Registrar un nuevo cliente.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Cliente cliente)
@@ -41,13 +47,27 @@ namespace PuntoVenta.Web.Controllers
             if (!ModelState.IsValid)
                 return View(cliente);
 
-            await _clienteService.AgregarAsync(cliente);
+            cliente.Id = 0;
 
-            TempData["Mensaje"] = "Cliente registrado correctamente.";
+            try
+            {
+                await _clienteService.AgregarAsync(cliente);
 
-            return RedirectToAction(nameof(Index));
+                TempData["Mensaje"] =
+                    "Cliente registrado correctamente.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                MostrarErrorValidacion(ex.Message);
+
+                return View(cliente);
+            }
         }
 
+        // Mostrar el formulario de edición.
+        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             var cliente = await _clienteService.ObtenerPorIdAsync(id);
@@ -58,6 +78,7 @@ namespace PuntoVenta.Web.Controllers
             return View(cliente);
         }
 
+        // Guardar los cambios del cliente.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Cliente cliente)
@@ -68,13 +89,43 @@ namespace PuntoVenta.Web.Controllers
             if (!ModelState.IsValid)
                 return View(cliente);
 
-            await _clienteService.ActualizarAsync(cliente);
+            try
+            {
+                await _clienteService.ActualizarAsync(cliente);
 
-            TempData["Mensaje"] = "Cliente actualizado correctamente.";
+                TempData["Mensaje"] =
+                    "Cliente actualizado correctamente.";
 
-            return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                MostrarErrorValidacion(ex.Message);
+
+                return View(cliente);
+            }
         }
 
+        // Mostrar el error debajo del campo correspondiente.
+        private void MostrarErrorValidacion(string mensaje)
+        {
+            if (mensaje.Contains("cédula/RNC"))
+            {
+                ModelState.AddModelError(
+                    nameof(Cliente.CedulaRnc), mensaje);
+            }
+            else if (mensaje.Contains("teléfono"))
+            {
+                ModelState.AddModelError(
+                    nameof(Cliente.Telefono), mensaje);
+            }
+            else
+            {
+                ModelState.AddModelError("", mensaje);
+            }
+        }
+
+        // Eliminar un cliente.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -83,7 +134,8 @@ namespace PuntoVenta.Web.Controllers
             {
                 await _clienteService.EliminarAsync(id);
 
-                TempData["Mensaje"] = "Cliente eliminado correctamente.";
+                TempData["Mensaje"] =
+                    "Cliente eliminado correctamente.";
             }
             catch (InvalidOperationException ex)
             {

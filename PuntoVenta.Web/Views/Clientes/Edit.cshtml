@@ -5,49 +5,93 @@
 }
 
 <div class="container mt-4">
+
     <h2>Editar cliente</h2>
     <hr />
 
-    <form asp-action="Edit" method="post">
-        @Html.AntiForgeryToken()
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post">
 
         <input type="hidden" asp-for="Id" />
 
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
 
         <div class="mb-3">
-            <label asp-for="Nombre" class="form-label">Nombre</label>
-            <input asp-for="Nombre" class="form-control" />
-            <span asp-validation-for="Nombre" class="text-danger"></span>
+            <label asp-for="Nombre" class="form-label">
+                Nombre
+            </label>
+
+            <input asp-for="Nombre"
+                   class="form-control" />
+
+            <span asp-validation-for="Nombre"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Apellido" class="form-label">Apellido</label>
-            <input asp-for="Apellido" class="form-control" />
-            <span asp-validation-for="Apellido" class="text-danger"></span>
+            <label asp-for="Apellido" class="form-label">
+                Apellido
+            </label>
+
+            <input asp-for="Apellido"
+                   class="form-control" />
+
+            <span asp-validation-for="Apellido"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="CedulaRnc" class="form-label">Cédula/RNC</label>
-            <input asp-for="CedulaRnc" class="form-control" />
-            <span asp-validation-for="CedulaRnc" class="text-danger"></span>
+            <label asp-for="CedulaRnc" class="form-label">
+                Cédula/RNC
+            </label>
+
+            <input asp-for="CedulaRnc"
+                   class="form-control"
+                   maxlength="20" />
+
+            <span asp-validation-for="CedulaRnc"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Telefono" class="form-label">Teléfono</label>
-            <input asp-for="Telefono" class="form-control" />
-            <span asp-validation-for="Telefono" class="text-danger"></span>
+            <label asp-for="Telefono" class="form-label">
+                Teléfono
+            </label>
+
+            <input asp-for="Telefono"
+                   type="tel"
+                   class="form-control"
+                   maxlength="20" />
+
+            <span asp-validation-for="Telefono"
+                  class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Correo" class="form-label">Correo electrónico</label>
-            <input asp-for="Correo" type="email" class="form-control" />
-            <span asp-validation-for="Correo" class="text-danger"></span>
+            <label asp-for="Correo" class="form-label">
+                Correo electrónico
+            </label>
+
+            <input asp-for="Correo"
+                   type="email"
+                   class="form-control" />
+
+            <span asp-validation-for="Correo"
+                  class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-primary">Guardar cambios</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">
+            Guardar cambios
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancelar
+        </a>
+
     </form>
+
 </div>
 
 @section Scripts {
